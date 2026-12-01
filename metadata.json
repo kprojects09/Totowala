@@ -1,0 +1,6 @@
+{
+  "name": "Toto Finder",
+  "description": "Real-time electric toto (e-rickshaw) tracking, fare estimation, ride booking, driver dispatch, and admin operations platform for West Bengal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and preferences with role flags.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Full display name" },
+        "email": { "type": "string", "description": "Google account email" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL" },
+        "activeRole": { "type": "string", "enum": ["PASSENGER", "DRIVER", "ADMIN"] },
+        "passengerEnabled": { "type": "boolean" },
+        "driverEnabled": { "type": "boolean" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "preferredLanguage": { "type": "string", "enum": ["bn", "en", "hi"] },
+        "area": { "type": "string", "description": "West Bengal locality" },
+        "totalRides": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "email", "activeRole", "passengerEnabled", "driverEnabled", "accountStatus", "preferredLanguage", "area", "totalRides", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-controlled authorized administrator record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "email", "grantedBy", "createdAt"]
+    },
+    "DriverProfile": {
+      "title": "DriverProfile",
+      "description": "Private driver vehicle, verification documents metadata, and performance counters.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "vehicleModel": { "type": "string" },
+        "area": { "type": "string" },
+        "licenseNumber": { "type": "string" },
+        "aadhaarLast4": { "type": "string" },
+        "documentSummary": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "RESUBMIT_REQUIRED"] },
+        "verificationNote": { "type": "string" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "online": { "type": "boolean" },
+        "busy": { "type": "boolean" },
+        "completedRides": { "type": "integer" },
+        "todayRides": { "type": "integer" },
+        "totalEarningsInr": { "type": "number" },
+        "todayEarningsInr": { "type": "number" },
+        "acceptedCount": { "type": "integer" },
+        "rejectedCount": { "type": "integer" },
+        "ratingSum": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["driverId", "userId", "fullName", "phone", "vehicleNumber", "vehicleModel", "area", "licenseNumber", "aadhaarLast4", "documentSummary", "verificationStatus", "accountStatus", "online", "busy", "completedRides", "todayRides", "totalEarningsInr", "todayEarningsInr", "acceptedCount", "rejectedCount", "ratingSum", "ratingCount", "createdAt", "updatedAt"]
+    },
+    "DriverLocation": {
+      "title": "DriverLocation",
+      "description": "Public-safe live GPS coordinates for online verified toto drivers.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "area": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracyMeters": { "type": "number" },
+        "online": { "type": "boolean" },
+        "busy": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["driverId", "driverName", "vehicleNumber", "area", "latitude", "longitude", "accuracyMeters", "online", "busy", "verified", "rating", "updatedAt"]
+    },
+    "RideBooking": {
+      "title": "RideBooking",
+      "description": "Real-time toto ride request, atomic driver assignment, and fare breakdown.",
+      "type": "object",
+      "properties": {
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "pickupAddress": { "type": "string" },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "destinationAddress": { "type": "string" },
+        "destinationLat": { "type": "number" },
+        "destinationLng": { "type": "number" },
+        "area": { "type": "string" },
+        "distanceKm": { "type": "number" },
+        "estimatedDurationMin": { "type": "integer" },
+        "estimatedFareInr": { "type": "number" },
+        "finalFareInr": { "type": "number" },
+        "baseFareInr": { "type": "number" },
+        "distanceChargeInr": { "type": "number" },
+        "serviceChargeInr": { "type": "number" },
+        "nightChargeInr": { "type": "number" },
+        "waitingChargeInr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "ONLINE"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "REFUNDED"] },
+        "status": { "type": "string", "enum": ["REQUESTED", "ACCEPTED", "ARRIVING", "ARRIVED", "STARTED", "COMPLETED", "CANCELLED", "REJECTED"] },
+        "cancelReason": { "type": "string" },
+        "cancelledBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "completedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["passengerId", "passengerName", "driverId", "driverName", "vehicleNumber", "pickupAddress", "pickupLat", "pickupLng", "destinationAddress", "destinationLat", "destinationLng", "area", "distanceKm", "estimatedDurationMin", "estimatedFareInr", "finalFareInr", "baseFareInr", "distanceChargeInr", "serviceChargeInr", "nightChargeInr", "waitingChargeInr", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "FareSetting": {
+      "title": "FareSetting",
+      "description": "Admin-managed fare policy for West Bengal toto operations.",
+      "type": "object",
+      "properties": {
+        "areaName": { "type": "string" },
+        "baseFareInr": { "type": "number" },
+        "perKmRateInr": { "type": "number" },
+        "minDistanceKm": { "type": "number" },
+        "waitingChargePerMinInr": { "type": "number" },
+        "serviceChargeInr": { "type": "number" },
+        "nightChargePercent": { "type": "number" },
+        "nightChargeEnabled": { "type": "boolean" },
+        "waitingChargeEnabled": { "type": "boolean" },
+        "serviceChargeEnabled": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "effectiveDate": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["areaName", "baseFareInr", "perKmRateInr", "minDistanceKm", "waitingChargePerMinInr", "serviceChargeInr", "nightChargePercent", "nightChargeEnabled", "waitingChargeEnabled", "serviceChargeEnabled", "active", "effectiveDate", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Cash and gateway-ready payment and driver earnings ledger.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "amountInr": { "type": "number" },
+        "driverEarningsInr": { "type": "number" },
+        "platformCommissionInr": { "type": "number" },
+        "method": { "type": "string", "enum": ["CASH", "RAZORPAY_PENDING"] },
+        "status": { "type": "string", "enum": ["PENDING", "CASH_CONFIRMED", "REFUNDED"] },
+        "transactionRef": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["rideId", "passengerId", "driverId", "amountInr", "driverEarningsInr", "platformCommissionInr", "method", "status", "transactionRef", "createdAt", "updatedAt"]
+    },
+    "RideReview": {
+      "title": "RideReview",
+      "description": "Passenger rating and feedback for a completed ride.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "driverId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["rideId", "passengerId", "passengerName", "driverId", "rating", "comment", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notifications for passenger, driver, and admin events.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["PASSENGER", "DRIVER", "ADMIN"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "relatedId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "role", "title", "body", "type", "read", "relatedId", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Support requests submitted by passengers and drivers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userRole": { "type": "string", "enum": ["PASSENGER", "DRIVER"] },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "attachmentLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "userName", "userRole", "subject", "description", "attachmentLabel", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "SavedPlace": {
+      "title": "SavedPlace",
+      "description": "Passenger saved and favorite West Bengal destinations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "address": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "label", "address", "latitude", "longitude", "favorite", "createdAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable audit trail of administrative actions.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["adminId", "adminEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "Platform public content, contact info, FAQ, terms, and privacy settings.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "supportHours": { "type": "string" },
+        "aboutText": { "type": "string" },
+        "termsText": { "type": "string" },
+        "privacyText": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["appName", "tagline", "contactEmail", "contactPhone", "supportHours", "aboutText", "termsText", "privacyText", "updatedBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles scoped to owner and admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Server-verified admin membership records."
+    },
+    "/drivers/{driverId}": {
+      "schema": { "$ref": "#/entities/DriverProfile" },
+      "description": "Private driver vehicle and verification profiles."
+    },
+    "/driver_locations/{driverId}": {
+      "schema": { "$ref": "#/entities/DriverLocation" },
+      "description": "Public-safe live GPS locations for online verified drivers."
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/RideBooking" },
+      "description": "Real-time ride bookings and atomic driver assignments."
+    },
+    "/fare_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/FareSetting" },
+      "description": "Admin-managed fare policies."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment and earnings records."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/RideReview" },
+      "description": "Completed ride ratings and comments."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User-targeted in-app notifications."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Passenger and driver support tickets."
+    },
+    "/saved_places/{placeId}": {
+      "schema": { "$ref": "#/entities/SavedPlace" },
+      "description": "Passenger saved and favorite places."
+    },
+    "/admin_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable admin audit log entries."
+    },
+    "/website_settings/{docId}": {
+      "schema": { "$ref": "#/entities/WebsiteSettings" },
+      "description": "Platform public branding and policy configuration."
+    }
+  }
+}
